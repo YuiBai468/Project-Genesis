@@ -1,0 +1,1 @@
+PASS: checkpoint, config, gates, frame count, last actions and census {'t': 24000, 'n': 2587, 'births': 355532, 'deaths': 362945, 'gen': 134, 'plant': 0.05870784819126129, 'moist': 0.23908434808254242, 'seconds': 1243.9}

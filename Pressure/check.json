@@ -1,0 +1,18 @@
+{
+  "through": 12000,
+  "baseline": {
+    "min": 10000,
+    "min_t": 0,
+    "full": 11960,
+    "median": 1965.0,
+    "peak": 12000
+  },
+  "stress": {
+    "min": 1468,
+    "min_t": 10549,
+    "full": 103,
+    "median": 236.0,
+    "peak": 12000
+  },
+  "shared": 1
+}

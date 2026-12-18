@@ -1,0 +1,13 @@
+fp32 x max 0.0
+fp32 a max 0.0
+fp32 head max 2.9802322387695312e-08
+fp32 trace max 2.384185791015625e-07
+fp32 sound max 0.0
+fp32 chem max 0.0
+fp32 hidden max 0.0
+Q8 first step action MAE 0.0007643277058377862 max 0.004926502704620361
+DP4A vs fake quant 88 max 4.76837158203125e-07
+DP4A vs fake quant 96 max 4.76837158203125e-07
+DP4A vs fake quant 48 max 4.76837158203125e-07
+births 129 deaths 1
+Q8 cache refresh, restore, switch to torch: OK

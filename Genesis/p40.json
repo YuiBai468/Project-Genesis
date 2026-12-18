@@ -1,0 +1,16 @@
+{
+  "n": 10000,
+  "capacity": 12000,
+  "side": 384,
+  "device": "cuda:0",
+  "seed": 42,
+  "mode": "hybrid",
+  "sample": 50,
+  "decision": 1,
+  "periods": {
+    "vision": 1
+  },
+  "survival": 0.01,
+  "death": -100,
+  "crossover": false
+}

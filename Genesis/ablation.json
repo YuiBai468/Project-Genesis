@@ -1,0 +1,20 @@
+{
+  "n": 512,
+  "capacity": 768,
+  "side": 96,
+  "mode": "evo",
+  "sample": 10,
+  "profiles": [
+    {},
+    {
+      "arms": 1,
+      "dof": 6,
+      "sound": 32,
+      "chemical": 8,
+      "resolution": 16,
+      "disabled": [
+        "paint"
+      ]
+    }
+  ]
+}

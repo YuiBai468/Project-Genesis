@@ -1,0 +1,126 @@
+{
+  "config": {
+    "n": 10000,
+    "capacity": 12000,
+    "side": 384,
+    "device": "cuda:0",
+    "seed": 42,
+    "mode": "hybrid",
+    "survival": 0.01,
+    "death": -100,
+    "mutation": 0.012,
+    "sigma": 0.025,
+    "crossover": false,
+    "lr": 0.0004,
+    "noise": 0.36,
+    "lifespan": 2400,
+    "day": 320,
+    "growth": 0.014,
+    "climate": 0.0,
+    "block": false,
+    "shuffle": false,
+    "isolate": -1,
+    "sample": 100,
+    "profiles": [],
+    "disabled": [],
+    "periods": {
+      "vision": 1
+    },
+    "backend": "q8",
+    "decision": 1,
+    "panel": 0,
+    "pressure_level": 1.0,
+    "season": 1600,
+    "extras": []
+  },
+  "schema": [
+    [
+      "uid",
+      "<i4"
+    ],
+    [
+      "parent",
+      "<i4"
+    ],
+    [
+      "cell",
+      "<i4"
+    ],
+    [
+      "age",
+      "<i2"
+    ],
+    [
+      "gen",
+      "<i2"
+    ],
+    [
+      "ctx",
+      "<f2",
+      [
+        20
+      ]
+    ],
+    [
+      "voice",
+      "|u1",
+      [
+        64
+      ]
+    ],
+    [
+      "ears",
+      "<f2",
+      [
+        128
+      ]
+    ],
+    [
+      "emitChem",
+      "|u1",
+      [
+        16
+      ]
+    ],
+    [
+      "smell",
+      "<f2",
+      [
+        64
+      ]
+    ],
+    [
+      "mu",
+      "<f2",
+      [
+        64
+      ]
+    ]
+  ],
+  "ctx": [
+    "heading",
+    "energy",
+    "water",
+    "health",
+    "food",
+    "moist",
+    "loose",
+    "temp",
+    "pressure",
+    "density",
+    "forward",
+    "side",
+    "turn",
+    "eat",
+    "drink",
+    "reproduce",
+    "reachL",
+    "reachR",
+    "mark",
+    "erase"
+  ],
+  "first": 12000,
+  "last_exclusive": 24000,
+  "every": 32,
+  "from_checkpoint": "Pressure/stress/state.pt"
+}

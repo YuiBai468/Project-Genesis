@@ -1,0 +1,25 @@
+cuda:0 96243 2.14.1+cu126
+expanded profile mean abs movement change 0.012320509180426598
+test_ablation_migration (__main__.Verification.test_ablation_migration) ... ok
+test_flow_seed_obstruction (__main__.Verification.test_flow_seed_obstruction) ... ok
+test_inheritance (__main__.Verification.test_inheritance) ... ok
+test_interface (__main__.Verification.test_interface) ... ok
+test_marks_and_collision (__main__.Verification.test_marks_and_collision) ... ok
+test_material_motion (__main__.Verification.test_material_motion) ... ok
+bare harvest,wear,work,net energy 0.01741 0.0 0.002041 0.062347
+single harvest,wear,work,net energy 0.171504 0.033321 0.003414 0.193254
+weak harvest,wear,work,net energy 0.166286 0.006258 0.003963 0.187978
+tight harvest,wear,work,net energy 0.42 0.009443 0.003969 0.234166
+test_material_return (__main__.Verification.test_material_return) ... ok
+extra ports mean abs action change 0.003376701846718788
+test_optional_ports (__main__.Verification.test_optional_ports) ... ok
+test_randomization (__main__.Verification.test_randomization) ... ok
+test_rewards (__main__.Verification.test_rewards) ... ok
+test_seed_resume (__main__.Verification.test_seed_resume) ... ok
+test_shape_independent_learning (__main__.Verification.test_shape_independent_learning) ... ok
+test_signals_and_vision (__main__.Verification.test_signals_and_vision) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 7.523s
+
+OK

@@ -1,0 +1,3 @@
+PASS baseline 121 finite snapshots, population and person-time balance, lineage census, 120 rain decompositions
+PASS stress 121 finite snapshots, population and person-time balance, lineage census, 120 rain decompositions
+PASS high-pressure branch only, 12000 steps, 52 field images, seven report sections

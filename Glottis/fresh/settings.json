@@ -1,0 +1,101 @@
+{
+  "config": {
+    "n": 10000,
+    "capacity": 12000,
+    "side": 384,
+    "device": "cuda:0",
+    "seed": 42,
+    "mode": "hybrid",
+    "survival": 0.01,
+    "death": -100,
+    "mutation": 0.012,
+    "sigma": 0.025,
+    "crossover": false,
+    "lr": 0.0004,
+    "gate_noise": 0.1,
+    "voice_noise": 0.12,
+    "noise": 0.36,
+    "lifespan": 2400,
+    "day": 320,
+    "growth": 0.014,
+    "climate": 0.0,
+    "block": false,
+    "shuffle": false,
+    "isolate": -1,
+    "sample": 100,
+    "profiles": [],
+    "disabled": [],
+    "periods": {
+      "vision": 1
+    },
+    "backend": "q8",
+    "decision": 1,
+    "panel": 0,
+    "pressure_level": 1.0,
+    "season": 1600,
+    "extras": []
+  },
+  "schema": [
+    [
+      "uid",
+      "<i4"
+    ],
+    [
+      "p",
+      "<i4"
+    ],
+    [
+      "h",
+      "|u1"
+    ],
+    [
+      "age",
+      "<i2"
+    ],
+    [
+      "mu",
+      "<f4"
+    ],
+    [
+      "gene",
+      "<f4"
+    ],
+    [
+      "gate",
+      "<f4"
+    ],
+    [
+      "power",
+      "<f4"
+    ],
+    [
+      "cost",
+      "<f4"
+    ],
+    [
+      "energy",
+      "<f2"
+    ],
+    [
+      "water",
+      "<f2"
+    ]
+  ],
+  "ctx": [
+    "uid",
+    "p",
+    "h",
+    "age",
+    "mu",
+    "gene",
+    "gate",
+    "power",
+    "cost",
+    "energy",
+    "water"
+  ],
+  "first": 0,
+  "last_exclusive": 24000,
+  "every": 32,
+  "from_checkpoint": null
+}

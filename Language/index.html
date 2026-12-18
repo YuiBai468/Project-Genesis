@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genesis · 人工生命实验室</title>
+<style>
+*{box-sizing:border-box}body{background:#0a1015;color:#e1ebec;margin:0;font:13px/1.55 system-ui,"Microsoft Yahei",sans-serif;--a:#7cdebf;--b:#25343e;--m:#90a7b5}
+header,.row,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{border-bottom:1px solid var(--b);padding:14px 2vw;background:#10191f}
+strong{letter-spacing:3px;font-size:18px}strong i{color:var(--a);font-style:normal}small,label,.muted{color:var(--m)}small{font-size:12px}
+.grow{flex:1}button,select,input[type=number],a{border-radius:6px;border:1px solid #344651;background:#19262f;color:#d4e5eb;font:inherit;padding:6px 10px;cursor:pointer;text-decoration:none}
+button:hover,a:hover{border-color:var(--a)}button.main{background:var(--a);color:#091a19;font-weight:700}input{accent-color:var(--a);vertical-align:middle}input[type=number]{width:84px}
+main{max-width:1780px;margin:auto;padding:16px 2vw;display:grid;grid-template-columns:minmax(440px,1.6fr) minmax(290px,1fr) minmax(260px,.86fr);gap:14px}
+section,details{background:#101a21;border:1px solid var(--b);border-radius:10px;padding:15px;margin-bottom:14px}
+h2,summary{font-weight:600;font-size:14px;margin:0 0 12px;letter-spacing:1px}summary{cursor:pointer;margin:0}details[open] summary{margin-bottom:12px}
+canvas{display:block;width:100%;background:#091219;border-radius:5px}#map{image-rendering:pixelated;aspect-ratio:1;cursor:crosshair}
+#cam{width:120px;image-rendering:pixelated;background:black;aspect-ratio:1;border:1px solid var(--b)}.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+b,output{font-family:Consolas,monospace;color:var(--a);font-size:16px;display:block}output{font-size:13px;overflow-wrap:anywhere}
+hr{border:none;border-top:1px solid var(--b);margin:14px 0}.caption{margin:10px 0 5px;color:#aabfcc;font-size:12px}
+#status{color:#efb970}#err{color:#ff9990;white-space:pre-wrap}footer{padding:0 2vw 20px;color:var(--m);overflow-wrap:anywhere}
+@media(max-width:1100px){main{grid-template-columns:1.4fr 1fr}aside{grid-column:1/-1}}@media(max-width:760px){main{display:block}}
+</style>
+<header><strong><i>◈</i> GENESIS</strong><small>人工生命实验室</small><span class=grow></span><span id=status>连接中</span>
+<button class=main id=play onclick="cmd('toggle')">运行</button><button onclick="cmd('step')">单步</button>
+<select onchange="cmd('rate',{value:this.value})"><option value=0>不限速</option><option value=1>1 步/s</option><option value=5>5 步/s</option><option value=15>15 步/s</option></select>
+<button onclick="cmd('save')">存档</button><button onclick="cmd('restore')">恢复为新分支</button></header>
+<main><div><section><nav><h2 style="margin:0">世界观测</h2><span class=grow></span>
+<select id=layer><option value=world>可见光</option><option value=plant>植物</option><option value=water>水分</option><option value=chemical>化学场</option><option value=sound>声场</option><option value=trace>表面标记</option><option value=change>物体操作</option><option value=loose>剥离物</option></select>
+<label><input type=checkbox id=outline checked>生命</label><select id=zoom><option value=1>全局</option><option value=3>跟踪 ×3</option><option value=8>跟踪 ×8</option></select></nav>
+<div class=nums id=states></div><canvas id=map width=800 height=800></canvas>
+<div class=caption>点击选择最近个体 · 方框表示跟踪目标 · 热图由暗至亮</div>
+<div class=row><button onclick="replay(-1)">实时</button><input class=grow type=range min=0 max=0 id=timebar oninput="replay(+this.value)"><small id=when></small></div>
+</section>
+<details><summary>导出数据 · JSONL</summary><nav id=downloads></nav></details></div>
+<div><section><nav><h2 style="margin:0">个体探针</h2><span class=grow></span><input id=target type=number min=1 placeholder="UID"><button onclick="uid=+$('target').value">跟踪</button><button onclick="uid=0">重选</button></nav>
+<div id=info class=caption></div><div id=probe>
+<div class=row><img id=cam alt="眼部采样"><div class=grow id=vitals></div></div>
+<div class=caption>左耳 / 右耳 · 64 频段　<button id=listen onclick="audioToggle()">监听双耳</button></div><canvas id=left width=400 height=38></canvas><canvas id=right width=400 height=38></canvas>
+<div class=caption>发声强度 · 64 频段</div><canvas id=voice width=400 height=52></canvas>
+<div class=caption>化学浓度与梯度 · 64</div><canvas id=odor width=400 height=44></canvas>
+<div class=caption>味觉 / 触觉 / 内感 / 本体 · 96</div><canvas id=rest width=400 height=50></canvas>
+<div class=caption>融合激活 · 88</div><canvas id=feat width=400 height=58></canvas>
+<div class=caption>GRU 记忆 · 48</div><canvas id=mem width=400 height=58></canvas>
+<div class=caption>执行器 · 114　绿色为正，橙色为负</div><canvas id=act width=400 height=55></canvas>
+<output id=delta></output></div></section>
+<section><h2>遗传谱系 <small>子代向上追溯</small></h2><canvas id=tree width=460 height=200></canvas></section></div>
+<aside><section><h2>种群动态</h2><canvas id=chart width=380 height=142></canvas><div class=caption>绿 · 存活 / 容量　橙 · 平均植物量</div><div class=nums id=stats></div><small id=sample></small><hr><h2>邻接网络</h2><canvas id=links width=400 height=220></canvas><small>线宽表示重复邻接。信号互信息与邻接均为描述统计，不能证明语义或合作。</small></section>
+<details open><summary>干预设置</summary>
+<div class=row><label><input type=checkbox id=block>屏蔽信号</label><label><input type=checkbox id=shuffle>打乱接收</label></div>
+<div class=caption>禁用感官或执行器</div><div class=row id=mods></div><hr>
+<div class=row><label>温偏 <input id=climate type=number step=.1 min=-1 max=1></label><label>生长 <input id=growth type=number step=.001 min=0 max=.1></label></div><br>
+<nav><button onclick="applySettings()">应用干预</button><button onclick="if(uid&&confirm('将覆盖当前检查点，并仅保留所选个体，停止繁殖。继续？'))cmd('isolate',{uid})">隔离个体</button></nav></details>
+<section><h2>计算设备</h2><output id=gpu></output><small id=model></small></section></aside></main><footer><div id=err></div><span id=path></span></footer>
+<script>
+const $=id=>document.getElementById(id), ctx=id=>$(id).getContext('2d'),green='#7cdebf',orange='#edad69'
+let audio=null,tones=[]
+function audioToggle(){
+ if(audio){audio.close();audio=null;tones=[];$('listen').textContent='监听双耳';return}
+ audio=new AudioContext();$('listen').textContent='关闭监听'
+ for(let i=0;i<128;i++){
+ let osc=audio.createOscillator(),amp=audio.createGain(),pan=audio.createStereoPanner()
+ pan.pan.value=i<64?-.9:.9;osc.frequency.value=110*2**((i%64)/16)
+ amp.gain.value=0;osc.connect(amp).connect(pan).connect(audio.destination);osc.start();tones.push(amp)
+ }}
+let uid=0,data,frame=-1,img=new Image(),ox=0,oy=0,span,conf='',busy=false
+const names={vision:'视觉',ears:'听觉',odor:'嗅觉',taste:'味觉',touch:'触觉',inside:'内感',pose:'本体',move:'移动',arms:'抓取',gaze:'眼球',intake:'摄取释放',voice:'发声',scent:'化学',paint:'标记',birth:'繁殖',thermal:'附加温感',brake:'附加制动'}
+$('mods').innerHTML=Object.entries(names).map(([k,v])=>'<label><input type=checkbox id="'+k+'Off">'+v+'</label>').join('')
+$('downloads').innerHTML=['metrics','events','panel','relations','settings'].map(k=>'<a href="/export/'+k+'">'+k+'</a>').join('')
+async function cmd(cmd,params={}){
+let r=await fetch('/control',{method:'POST',headers:{'Content-Type':'application/json','X-Genesis':'1'},body:JSON.stringify({cmd,...params})})
+if(!r.ok)alert(await r.text());if(cmd==='restore'){frame=-1;uid=0;conf=''};poll()}
+function applySettings(){cmd('set',{block:$('block').checked,shuffle:$('shuffle').checked,climate:+$('climate').value,growth:+$('growth').value,disabled:Object.keys(names).filter(k=>$(k+'Off').checked)})}
+function replay(i){frame=i;if(i>=0){img.src='/frame/'+i+'?p='+encodeURIComponent(data.path);$('when').textContent='历史地图 #'+(i+1)+' · 其余实时'}else poll()}
+img.onload=()=>{let c=ctx('map'),s=data.s,z=frame<0?+$('zoom').value:1,p=data.focus?.pos??0;span=s/z
+ox=Math.max(0,Math.min(s-span,p%s-span/2));oy=Math.max(0,Math.min(s-span,Math.floor(p/s)-span/2))
+c.imageSmoothingEnabled=false;c.drawImage(img,ox,oy,span,span,0,0,800,800)
+if(frame<0&&$('outline').checked){let k=800/span;c.lineWidth=1;c.strokeStyle='#93ffe3'
+for(let [p] of data.agents){let x=(p%s-ox)*k,y=(Math.floor(p/s)-oy)*k;if(x>=0&&x<800&&y>=0&&y<800)c.strokeRect(x+.5,y+.5,k-1,k-1)}}
+if(data.focus&&frame<0){let k=800/span;c.strokeStyle='#fff';c.lineWidth=2;c.strokeRect((p%s-ox)*k-4,(Math.floor(p/s)-oy)*k-4,k+8,k+8)}}
+$('map').onclick=e=>{if(frame>=0)return;let x=ox+span*e.offsetX/e.target.clientWidth,y=oy+span*e.offsetY/e.target.clientHeight,best=Infinity
+for(let [p,u] of data.agents){let d=Math.hypot(x-p%data.s-.5,y-Math.floor(p/data.s)-.5);if(d<best){best=d;uid=u}}poll()}
+function bars(id,a){let c=ctx(id),h=c.canvas.height,w=c.canvas.width/a.length;c.clearRect(0,0,500,h)
+a.forEach((v,i)=>{c.fillStyle=v>=0?green:orange;c.fillRect(i*w,h/2,w-.6,-Math.min(1,Math.max(-1,v))*h/2)})}
+function numbers(id,items){$(id).innerHTML=Object.entries(items).map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')}
+function graph(id,edges,root){let c=ctx(id),W=c.canvas.width,H=c.canvas.height;c.clearRect(0,0,W,H)
+let nodes=[...new Set([root,...edges.flatMap(e=>e.slice(0,2))].filter(Boolean))].slice(0,14),xy={}
+nodes.forEach((u,i)=>{let a=6.283*i/nodes.length;xy[u]=[W/2+(W/2-44)*Math.cos(a),H/2+(H/2-20)*Math.sin(a)]})
+if(root){let levels=[[root]];for(let i=0;i<4;i++){let p=edges.filter(e=>levels[i].includes(e[0])).map(e=>e[1]);levels.push([...new Set(p)])}
+xy={};levels.forEach((l,i)=>l.forEach((u,j)=>xy[u]=[W*(j+1)/(l.length+1),H-18-i*40]))}
+for(let [u,v,w] of edges){if(!xy[u]||!xy[v])continue;c.strokeStyle='#47777c';c.lineWidth=Math.min(6,w);c.beginPath();c.moveTo(...xy[u]);c.lineTo(...xy[v]);c.stroke()}
+c.font='15px monospace';c.textAlign='center';for(let [u,[x,y]] of Object.entries(xy)){c.fillStyle='#16363b';c.fillRect(x-31,y-10,62,21);c.fillStyle=green;c.fillText(u,x,y+5)}}
+function render(d){
+data=d;tones.forEach((a,i)=>a.gain.setTargetAtTime(d.running&&d.focus?.senses?Math.max(0,Math.min(1,d.focus.senses[i]))*.0015:0,audio.currentTime,.04));let f=d.focus,c=d.config,g=d.gpu,r=d.history.at(-1)
+if(conf!==d.path){conf=d.path;for(let k of ['climate','growth'])$(k).value=c[k];for(let k of ['block','shuffle'])$(k).checked=c[k];for(let k in names){$(k+'Off').checked=c.disabled.includes(k);if(['thermal','brake'].includes(k))$(k+'Off').parentNode.hidden=!c.extras.includes(k)}}
+$('err').textContent=d.error;$('path').textContent=d.path+' · 最近存档 '+(d.save||'无')
+$('play').textContent=d.running?'暂停':'运行';$('status').textContent=d.n?(d.running?'运行中':'暂停'):'种群灭绝'
+numbers('states',{'时间步':d.t,'生命数':d.n,'步 / 秒':d.speed.toFixed(2)})
+$('timebar').max=Math.max(0,d.frames-1);$('timebar').disabled=!d.frames
+if(frame<0){img.src='data:image/png;base64,'+d.image;$('when').textContent=d.frames+' 帧'}
+$('info').textContent=f?'#'+f.uid+'　世代 '+f.gen+'　年龄 '+f.age+'　体型 '+f.morph:'目标已离开 · 可重新选择'
+$('probe').hidden=!f
+if(f){if(!uid)uid=f.uid;$('cam').src='data:image/png;base64,'+f.camera
+$('vitals').innerHTML=f.body.map((v,i)=>['能量','水分','健康'][i]+' <b>'+v.toFixed(3)+'</b>').join('')
+let x=f.senses;bars('left',x.slice(0,64));bars('right',x.slice(64,128));bars('voice',f.actions.slice(25,89).map(v=>Math.max(v,0)));bars('odor',x.slice(128,192));bars('rest',x.slice(192));bars('mem',f.memory);bars('feat',f.features);bars('act',f.actions)
+$('delta').textContent='ΔW L2 '+f.drift.toFixed(5)+' · 手持质量 '+f.hands.map(a=>a[0].toFixed(2)).join(' / ')}
+graph('tree',d.tree.flatMap(([u,v,m])=>[v,m].filter(Boolean).map(p=>[u,p,1])),f?.uid)
+graph('links',d.links)
+numbers('stats',{'出生':r.births,'死亡':r.deaths,'最高代':r.gen,'平均年龄':r.age.toFixed(1),'动作熵':r.entropy.toFixed(2),'信号 MI':r.signalMI.toFixed(3),'关联 MI':r.receiveMI.toFixed(3),'组合':r.joins,'剥离量':r.harvest.toFixed(2)})
+$('sample').textContent='采样步 '+r.t+' · 熵与互信息单位 bit'
+let chart=ctx('chart');chart.clearRect(0,0,380,142);for(let k of ['plant','n']){chart.beginPath();chart.lineWidth=2;chart.strokeStyle=k==='n'?green:orange;d.history.forEach((p,i)=>chart.lineTo(380*i/Math.max(1,d.history.length-1),138-132*p[k]/(k==='n'?c.capacity:1)));chart.stroke()}
+$('gpu').textContent=g.name?g.name+' · '+g.util+'% · '+g.temp+'°C · '+g.used+' / '+g.total+' MiB':c.device
+$('model').textContent=c.mode+' · '+c.backend+' · '+d.params+' 参数 / 生命 · seed '+c.seed}
+async function poll(){if(busy)return;busy=true;try{let r=await fetch('/state?uid='+uid+'&layer='+$('layer').value);render(await r.json())}catch(e){$('err').textContent=String(e)}finally{busy=false}}
+setInterval(poll,520);poll()
+</script></html>

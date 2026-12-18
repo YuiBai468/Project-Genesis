@@ -1,0 +1,1 @@
+checkpoint 24000 1986 memory, critic and 50 non-acoustic outputs match. gate closed 1010

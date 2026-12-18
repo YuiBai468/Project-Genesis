@@ -1,0 +1,3 @@
+PASS: checkpoint archive, birth/death balance, 240 chunks, 120 time bins, 374 direct-source samples, clips, finite tables, 6 sections
+Raw stream bytes 29803493368
+Derived bytes 971405188

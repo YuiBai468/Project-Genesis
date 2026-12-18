@@ -1,0 +1,9 @@
+{"step": 12000, "seed": 1701, "group": "random", "initial": 512, "fertile": 59, "direct": 62, "total": 63, "deaths": 240, "remaining": 335}
+{"step": 12000, "seed": 1701, "group": "ancestor", "initial": 512, "fertile": 377, "direct": 435, "total": 495, "deaths": 23, "remaining": 984}
+{"step": 12000, "seed": 1701, "group": "current", "initial": 512, "fertile": 379, "direct": 437, "total": 484, "deaths": 11, "remaining": 985}
+{"step": 12000, "seed": 2839, "group": "random", "initial": 512, "fertile": 52, "direct": 56, "total": 58, "deaths": 245, "remaining": 325}
+{"step": 12000, "seed": 2839, "group": "ancestor", "initial": 512, "fertile": 385, "direct": 438, "total": 494, "deaths": 25, "remaining": 981}
+{"step": 12000, "seed": 2839, "group": "current", "initial": 512, "fertile": 391, "direct": 446, "total": 510, "deaths": 24, "remaining": 998}
+{"step": 12000, "seed": 3917, "group": "random", "initial": 512, "fertile": 57, "direct": 61, "total": 66, "deaths": 242, "remaining": 336}
+{"step": 12000, "seed": 3917, "group": "ancestor", "initial": 512, "fertile": 371, "direct": 426, "total": 481, "deaths": 19, "remaining": 974}
+{"step": 12000, "seed": 3917, "group": "current", "initial": 512, "fertile": 397, "direct": 454, "total": 507, "deaths": 25, "remaining": 994}

@@ -1,0 +1,12 @@
+2400 1701 control random 365 288.6
+2400 1701 control ancestor 509 319.0
+2400 1701 control current 510 319.3
+2400 1701 block random 370 291.6
+2400 1701 block ancestor 505 318.7
+2400 1701 block current 509 319.1
+2400 1701 shuffle random 353 287.5
+2400 1701 shuffle ancestor 509 319.0
+2400 1701 shuffle current 509 319.2
+2400 1701 bare random 350 285.9
+2400 1701 bare ancestor 510 319.5
+2400 1701 bare current 509 318.9

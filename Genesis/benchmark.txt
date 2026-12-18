@@ -1,0 +1,5 @@
+Windows-10-10.0.19045-SP0 3.12.10 2.14.1+cu126 Tesla P40 96243
+{"n": 128, "capacity": 153, "side": 64, "mode": "hybrid", "steps": 40, "seconds": 1.1341491000021051, "steps_s": 35.26873142157919, "peak_MiB": 84.1611328125, "reserved_MiB": 110.0, "births": 22, "deaths": 0, "delta": 9.732467879075557e-05}
+{"n": 1024, "capacity": 1228, "side": 128, "mode": "hybrid", "steps": 40, "seconds": 1.26723420000053, "steps_s": 31.56480467460811, "peak_MiB": 607.171875, "reserved_MiB": 652.0, "births": 204, "deaths": 0, "delta": 0.00010390513489255682}
+{"n": 10000, "capacity": 12000, "side": 384, "mode": "hybrid", "steps": 40, "seconds": 3.7673181999998633, "steps_s": 10.617632458017868, "peak_MiB": 5749.18603515625, "reserved_MiB": 6238.0, "births": 2000, "deaths": 0, "delta": 0.00010552507592365146}
+{"n": 10000, "capacity": 12000, "side": 384, "mode": "evo", "steps": 40, "seconds": 3.1744010000002163, "steps_s": 12.600802482105214, "peak_MiB": 5746.43603515625, "reserved_MiB": 6238.0, "births": 2000, "deaths": 0, "delta": 0.0}

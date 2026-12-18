@@ -1,0 +1,45 @@
+12000 1701 control random 349 287.6
+12000 1701 control ancestor 507 318.9
+12000 1701 control current 510 319.2
+12000 1701 block random 358 290.2
+12000 1701 block ancestor 511 319.7
+12000 1701 block current 509 319.1
+12000 1701 shuffle random 357 288.0
+12000 1701 shuffle ancestor 508 319.0
+12000 1701 shuffle current 510 319.2
+12000 1701 bare random 340 283.8
+12000 1701 bare ancestor 510 319.3
+12000 1701 bare current 510 319.2
+contest {'step': 12000, 'seed': 1701, 'group': 'random', 'initial': 512, 'fertile': 59, 'direct': 62, 'total': 63, 'deaths': 240, 'remaining': 335}
+contest {'step': 12000, 'seed': 1701, 'group': 'ancestor', 'initial': 512, 'fertile': 377, 'direct': 435, 'total': 495, 'deaths': 23, 'remaining': 984}
+contest {'step': 12000, 'seed': 1701, 'group': 'current', 'initial': 512, 'fertile': 379, 'direct': 437, 'total': 484, 'deaths': 11, 'remaining': 985}
+12000 2839 control random 352 287.2
+12000 2839 control ancestor 506 318.7
+12000 2839 control current 511 319.6
+12000 2839 block random 365 290.2
+12000 2839 block ancestor 510 319.2
+12000 2839 block current 511 319.6
+12000 2839 shuffle random 344 287.5
+12000 2839 shuffle ancestor 510 319.2
+12000 2839 shuffle current 509 319.4
+12000 2839 bare random 335 283.9
+12000 2839 bare ancestor 510 319.2
+12000 2839 bare current 509 319.2
+contest {'step': 12000, 'seed': 2839, 'group': 'random', 'initial': 512, 'fertile': 52, 'direct': 56, 'total': 58, 'deaths': 245, 'remaining': 325}
+contest {'step': 12000, 'seed': 2839, 'group': 'ancestor', 'initial': 512, 'fertile': 385, 'direct': 438, 'total': 494, 'deaths': 25, 'remaining': 981}
+contest {'step': 12000, 'seed': 2839, 'group': 'current', 'initial': 512, 'fertile': 391, 'direct': 446, 'total': 510, 'deaths': 24, 'remaining': 998}
+12000 3917 control random 354 287.5
+12000 3917 control ancestor 509 318.8
+12000 3917 control current 512 320.0
+12000 3917 block random 366 290.2
+12000 3917 block ancestor 509 318.8
+12000 3917 block current 508 319.1
+12000 3917 shuffle random 351 286.9
+12000 3917 shuffle ancestor 509 318.8
+12000 3917 shuffle current 511 319.8
+12000 3917 bare random 348 285.4
+12000 3917 bare ancestor 509 318.8
+12000 3917 bare current 511 319.6
+contest {'step': 12000, 'seed': 3917, 'group': 'random', 'initial': 512, 'fertile': 57, 'direct': 61, 'total': 66, 'deaths': 242, 'remaining': 336}
+contest {'step': 12000, 'seed': 3917, 'group': 'ancestor', 'initial': 512, 'fertile': 371, 'direct': 426, 'total': 481, 'deaths': 19, 'remaining': 974}
+contest {'step': 12000, 'seed': 3917, 'group': 'current', 'initial': 512, 'fertile': 397, 'direct': 454, 'total': 507, 'deaths': 25, 'remaining': 994}
